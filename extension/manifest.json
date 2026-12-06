@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PonySkin Studio",
-  "version": "0.0.2",
-  "description": "Import, read, organize and export Pony Town .pony skin files.",
+  "version": "0.0.4",
+  "description": "Import, organize and export Pony Town character files while preserving the original file.",
   "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
