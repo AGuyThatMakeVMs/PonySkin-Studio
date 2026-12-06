@@ -1,7 +1,14 @@
-const $=id=>document.getElementById(id);let sourceText="";
-function renderReader(text){sourceText=text;const p=PonySkinCore.parse(text),m=PonySkinCore.model(p);$("format-badge").textContent=p.format.toUpperCase();$("reader-state").innerHTML='<span class="status-dot '+(p.recognized?"good":"warn")+'"></span>'+(p.recognized?"Format detected":"Original text preserved");$("reader-report").textContent=p.recognized?m.fields+" structured field(s) detected. The original source remains unchanged.":"No known structured fields detected. The original text is preserved and can still be exported.";const chips=Object.keys(p.fields||{}).slice(0,12);$("field-chips").replaceChildren();chips.forEach(k=>{const e=document.createElement("span");e.className="chip";e.textContent=k;$("field-chips").append(e)});$("download-skin").disabled=!text.trim()}
-$("skin-file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{$("skin-name").value=f.name.replace(/\.(pony|txt)$/i,"");$("skin-data").value=await f.text();renderReader($("skin-data").value)}catch{$("reader-report").textContent="Unable to read this file."}e.target.value=""};
-$("skin-data").addEventListener("input",()=>renderReader($("skin-data").value));
-$("download-skin").onclick=()=>{const blob=new Blob([sourceText],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(($("skin-name").value.trim()||"pony-skin").replace(/[^\w -]/g,"")||"pony-skin")+".pony";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$("clear-input").onclick=()=>{$("skin-name").value="";$("skin-data").value="";$("format-badge").textContent="WAITING";$("reader-state").innerHTML='<span class="status-dot"></span> Waiting for input';$("reader-report").textContent="No file loaded. Supported text structures are detected; unknown source data remains untouched.";$("field-chips").replaceChildren();$("download-skin").disabled=true};
-renderReader("");$("download-skin").disabled=true;
+const toggle=document.getElementById("menu-toggle");
+const nav=document.getElementById("main-nav");
+if(toggle&&nav){
+  toggle.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  });
+  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute("aria-label","Open navigation");
+  }));
+}
