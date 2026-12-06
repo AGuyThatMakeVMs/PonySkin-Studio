@@ -8,6 +8,42 @@ function base64ToBytes(value){const binary=atob(value);const bytes=new Uint8Arra
 function extensionOf(name){const match=String(name).match(/\.([^.]+)$/);return match?match[1].toLowerCase():"file"}
 function tab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+async function showGameContext(){
+  const card=document.createElement("section");
+  card.className="context-card";
+  card.id="game-context";
+  card.innerHTML='<div class="context-top"><span class="context-dot"></span><b>PONY TOWN CONNECTION</b><span class="context-tag">EXPERIMENTAL</span></div><strong class="context-title">Checking current tab…</strong><p class="context-detail">The detector only reads visible interface hints.</p>';
+  const nav=document.querySelector(".tabs");
+  nav.parentNode.insertBefore(card,nav);
+  const title=card.querySelector(".context-title"),detail=card.querySelector(".context-detail"),dot=card.querySelector(".context-dot");
+  try{
+    const tabs=await api.tabs.query({active:true,currentWindow:true});
+    const active=tabs&&tabs[0];
+    if(!active||!active.url||!/(^|\\.)pony\\.town\\//i.test(active.url)){
+      title.textContent="Pony Town is not active";
+      detail.textContent="Open Pony Town in this tab, then reopen the extension.";
+      dot.classList.add("muted");
+      return;
+    }
+    const stored=await api.storage.local.get("ponySkinContext");
+    const context=stored.ponySkinContext;
+    if(context&&context.url&&context.url.startsWith("https://")&&Date.now()-context.checkedAt<30000){
+      title.textContent=context.label||"Pony Town detected";
+      detail.textContent=(context.detail||"Screen estimate.")+" Detection is experimental.";
+      dot.classList.add(context.state==="unknown"?"muted":"active");
+    }else{
+      title.textContent="Pony Town detected";
+      detail.textContent="No recent screen result yet. Reload the game tab and reopen this panel.";
+      dot.classList.add("muted");
+    }
+  }catch(error){
+    title.textContent="Detection unavailable";
+    detail.textContent="This browser may restrict extension access to the active tab.";
+    dot.classList.add("muted");
+  }
+}
+showGameContext();
+
 $("new").onclick=$("start").onclick=()=>tab("import");
 $("file").addEventListener("change",async event=>{
   const file=event.target.files&&event.target.files[0];
