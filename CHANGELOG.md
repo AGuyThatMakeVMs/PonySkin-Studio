@@ -2,13 +2,22 @@
 
 All notable project changes are recorded here. Versions follow a gradual pre-release path.
 
+## [0.0.2] - 2026-12-06 (Beta)
+### Fixed
+- Removed browser_specific_settings from the shared Manifest V3 file because Kiwi reports it as an unrecognized manifest key.
+- Kept a single shared extension manifest for browsers with compatible WebExtension APIs.
+- Clarified the difference between universal website access and browser-dependent extension support.
+- Updated installation guidance for Chrome, Edge, Firefox desktop, Firefox Android and Kiwi.
+
+### Notes
+- Removing the unsupported key fixes that specific manifest validation error; it does not guarantee extension support in every browser/version.
+- The website remains the cross-browser fallback and does not require an extension.
+- Genuine .pony format compatibility still needs validation against sample files.
+
 ## [0.0.1] - 2026-12-06 (Beta)
 ### Changed
-- Removed the character visual preview from the website.
-- Removed the character visual preview from the browser extension.
+- Removed the character visual preview from the website and extension.
 - Refocused both interfaces on reading, inspecting and preserving source files.
-- Changed the extension version from 0.2.0 to 0.0.1 for the new early-beta sequence.
-- Updated project documentation to define the 0.0.1 beta → 0.0.5 alpha → 0.1.0 milestone path.
 
 ### Kept
 - Import .pony and .txt files or paste source text.
@@ -17,12 +26,7 @@ All notable project changes are recorded here. Versions follow a gradual pre-rel
 - Preserve original source text and export it unchanged.
 - Save and manage a local skin library in the extension.
 
-### Notes
-- The visualizer is intentionally removed until it can be rebuilt to a much higher standard.
-- The exact Pony Town .pony format still needs validation against genuine sample files.
-
 ## Planned version sequence
-- 0.0.2 beta: reader reliability and format diagnostics.
 - 0.0.3 beta: broader verified format support.
 - 0.0.4 beta: library and file-management improvements.
 - 0.0.5 alpha: expanded experimental feature set.
