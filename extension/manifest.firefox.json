@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "PonySkin Studio",
+  "version": "0.0.5",
+  "description": "Organize Pony Town character files and detect the current game screen.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://pony.town/*", "https://*.pony.town/*"],
+  "content_scripts": [{
+    "matches": ["https://pony.town/*", "https://*.pony.town/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PonySkin Studio"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ponyskin-studio@aguythatmakevms.github.io",
+      "strict_min_version": "128.0"
+    }
+  }
+}
