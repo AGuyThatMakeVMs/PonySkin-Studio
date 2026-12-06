@@ -1,0 +1,42 @@
+name: Build browser extensions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "extension/**"
+      - ".github/workflows/build-extensions.yml"
+  workflow_dispatch:
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifests
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.firefox.json','utf8'))"
+      - name: Check JavaScript syntax
+        run: |
+          node --check extension/popup.js
+          node --check extension/content.js
+      - name: Build Chromium package
+        run: |
+          mkdir -p dist/chromium
+          cp extension/popup.html extension/popup.css extension/popup.js extension/content.js dist/chromium/
+          cp extension/manifest.json dist/chromium/manifest.json
+          cd dist && zip -r ../PonySkin-Studio-Chromium.zip chromium
+      - name: Build Firefox package
+        run: |
+          mkdir -p dist/firefox
+          cp extension/popup.html extension/popup.css extension/popup.js extension/content.js dist/firefox/
+          cp extension/manifest.firefox.json dist/firefox/manifest.json
+          cd dist && zip -r ../PonySkin-Studio-Firefox.zip firefox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PonySkin-Studio-browser-packages
+          path: |
+            PonySkin-Studio-Chromium.zip
+            PonySkin-Studio-Firefox.zip
+          if-no-files-found: error
