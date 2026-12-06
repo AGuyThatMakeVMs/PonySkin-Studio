@@ -6,16 +6,9 @@
   let timer = 0;
 
   function visibleText() {
-    const nodes = document.querySelectorAll("button,[role='button'],input,label,[class*='menu'],[class*='dialog'],[class*='modal']");
-    let parts = [];
-    for (const node of nodes) {
-      const style = getComputedStyle(node);
-      if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) continue;
-      const value = (node.innerText || node.getAttribute("aria-label") || node.getAttribute("placeholder") || "").trim();
-      if (value) parts.push(value);
-      if (parts.join(" ").length > 12000) break;
-    }
-    return parts.join(" ").toLowerCase();
+    // innerText is limited to text currently rendered as visible on the page.
+    // It is inspected locally only; player names or other text are never uploaded.
+    return (document.body?.innerText || "").slice(0, 12000).toLowerCase();
   }
 
   function classify() {
@@ -40,7 +33,7 @@
     const signature = [result.state, result.label, result.detail].join("|");
     if (signature === lastState) return;
     lastState = signature;
-    const payload = { ...result, url: location.href, checkedAt: Date.now() };
+    const payload = { ...result, url: location.origin, checkedAt: Date.now() };
     try {
       const api = globalThis.browser || globalThis.chrome;
       if (api?.storage?.local) await api.storage.local.set({ [KEY]: payload });
