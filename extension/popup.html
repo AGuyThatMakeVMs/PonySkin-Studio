@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PonySkin Studio</title><link rel="stylesheet" href="popup.css"></head><body><main><header><div class="brandmark"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.5 9.5 21.2 12l-6.7 2.5-2.5 6.7-2.5-6.7L2.8 12l6.7-2.5Z"/></svg></div><div><b>PonySkin <i>Studio</i></b><small>SKIN LIBRARY</small></div></header><section class="hero"><small>LOCAL COLLECTION</small><h1>Your style.<br><i>Your stable.</i></h1><p>Read and organize your skin files.</p></section><nav><button data-tab="library" class="active"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8"/></svg>Library</button><button data-tab="import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Import</button><button data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About</button></nav><section id="library" class="panel active"><div class="head"><div><h2>Your skins</h2><small id="count">0 saved looks</small></div><button id="new" class="icon-button" aria-label="Add skin">+</button></div><div id="empty" class="empty"><b>Your collection is waiting</b><p>Import a .pony file or paste its text to begin.</p><button id="start">Add a skin</button></div><div id="list"></div></section><section id="import" class="panel"><h2>Skin reader</h2><p>Load a file or paste its contents. The reader detects common text formats and preserves the original data.</p><label class="file-pick">⇧ Choose .pony or .txt<input id="file" type="file" accept=".pony,.txt,text/plain"></label><label for="name">Skin name</label><input id="name" placeholder="My favorite skin"><label for="data">Skin data</label><textarea id="data" spellcheck="false" placeholder="Paste skin text here"></textarea><div class="reader-status" id="reader-status"><span class="status-dot"></span><span>Waiting for a file</span></div><div class="actions"><button id="save">Save to library</button><button id="clear" class="quiet">Clear</button></div><p id="notice" role="status"></p></section><section id="about" class="panel"><h2>About this beta</h2><p>Local-first skin organizer with a format-aware text reader.</p><p>Unknown .pony structures are preserved unchanged. This beta does not render a character or modify unsupported file data.</p></section></main><script src="skin-core.js"></script><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b100e">
+  <title>PonySkin Studio</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PonySkin Studio">
+        <span class="brand-icon">✳</span>
+        <span><b>PonySkin <i>Studio</i></b><small>YOUR LOCAL SKIN LIBRARY</small></span>
+      </a>
+      <span class="version">0.0.4 BETA</span>
+    </header>
+
+    <section class="welcome">
+      <div class="welcome-copy">
+        <span class="eyebrow"><i></i> YOUR COLLECTION, YOUR CONTROL</span>
+        <h1>Keep your<br><em>favorite looks.</em></h1>
+        <p>Save exported Pony Town character files in one tidy place.</p>
+      </div>
+        <div class="welcome-art" aria-hidden="true"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="file-art"><b>PT</b><small>FILE</small></span><span class="orbit-art"></span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="library"><span>▦</span> Library <b id="tab-count">0</b></button>
+      <button class="tab" data-tab="import"><span>＋</span> Import file</button>
+      <button class="tab" data-tab="about"><span>ⓘ</span> About</button>
+    </nav>
+
+    <section id="library" class="panel active">
+      <div class="section-head"><div><span class="eyebrow">SAVED LOCALLY</span><h2>Your library</h2><p id="count">No files saved yet</p></div><button id="new" class="add-button" aria-label="Import a file">+</button></div>
+      <div id="empty" class="empty-state">
+        <div class="empty-icon">▤</div>
+        <h3>Your library is waiting.</h3>
+        <p>Choose a character file exported from Pony Town to add your first saved look.</p>
+        <button id="start" class="primary-button">Choose a file <span>↗</span></button>
+        <small>Supports .ptc, .pony and .txt files</small>
+      </div>
+      <div id="list" class="file-list"></div>
+    </section>
+
+    <section id="import" class="panel">
+      <div class="section-head import-heading"><div><span class="eyebrow">ADD TO YOUR LIBRARY</span><h2>Import a file</h2><p>Select the character file from your device.</p></div></div>
+      <label class="drop-zone" id="drop-zone" for="file">
+        <input id="file" type="file" accept=".ptc,.pony,.txt,text/plain,application/octet-stream">
+        <span class="upload-icon">↑</span>
+        <strong>Choose your character file</strong>
+        <span class="drop-hint">Tap to browse files on your device</span>
+        <span class="format-tags"><i>.PTC</i><i>.PONY</i><i>.TXT</i></span>
+      </label>
+      <div class="selected-file" id="selected-file" hidden>
+        <span class="selected-icon">PT</span>
+        <span class="selected-meta"><b id="selected-name">character.ptc</b><small id="selected-size">Ready to import</small></span>
+        <button id="remove-file" class="remove-file" aria-label="Remove selected file">×</button>
+      </div>
+      <label class="field-label" for="name">NAME IN YOUR LIBRARY</label>
+      <input id="name" class="text-input" placeholder="Give this look a name" maxlength="80" disabled>
+      <div class="privacy-note"><span>✓</span><p><b>Private by default</b><br>Your file is stored locally in this browser. It is not uploaded to a server.</p></div>
+      <div class="actions"><button id="save" class="primary-button" disabled>Save to library <span>→</span></button><button id="cancel" class="secondary-button">Cancel</button></div>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="about" class="panel">
+      <span class="eyebrow">ABOUT THIS PROJECT</span><h2>Small, simple, yours.</h2>
+      <p class="about-copy">PonySkin Studio helps you keep exported character files organized and portable. It does not connect to your Pony Town account, change characters in-game or bypass game restrictions.</p>
+      <div class="about-row"><span>File handling</span><b>Original file preserved</b></div>
+      <div class="about-row"><span>Storage</span><b>This browser only</b></div>
+      <div class="about-row"><span>Character preview</span><b>Not included</b></div>
+      <div class="about-row"><span>Format support</span><b>Unverified files are kept as-is</b></div>
+    </section>
+    <footer><span>✳ PONYSKIN STUDIO</span><span>LOCAL-FIRST TOOLKIT</span></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
