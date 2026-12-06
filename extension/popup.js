@@ -1,1 +1,77 @@
-const api=typeof browser!=="undefined"?browser:chrome;const $=id=>document.getElementById(id);let skins=[];async function load(){const d=await api.storage.local.get("skins");skins=Array.isArray(d.skins)?d.skins:[];render()}async function store(){await api.storage.local.set({skins});render()}function tab(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id))}document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));$("new").onclick=$("start").onclick=()=>tab("import");$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{$("name").value=f.name.replace(/\.(pony|txt)$/i,"");$("data").value=await f.text();$("notice").textContent="File loaded and inspected. Save it to your library."}catch{$("notice").textContent="Could not read this file."}e.target.value=""};$("data").addEventListener("input",()=>{const p=PonySkinCore.parse($("data").value);$("reader-status").querySelector("span:last-child").textContent=p.recognized?"Reader detected "+p.format:"Text preserved; format not recognized";$("reader-status").querySelector(".status-dot").className="status-dot "+(p.recognized?"good":"warn")});$("save").onclick=async()=>{const content=$("data").value;if(!content.trim()){$("notice").textContent="Choose a file or paste skin text first.";return}const p=PonySkinCore.parse(content);skins.unshift({name:$("name").value.trim()||"Pony skin",content,format:p.format});await store();$("name").value="";$("data").value="";$("reader-status").querySelector("span:last-child").textContent="Waiting for a file";$("notice").textContent="Saved locally.";tab("library")};$("clear").onclick=()=>{$("name").value="";$("data").value="";$("reader-status").querySelector("span:last-child").textContent="Waiting for a file";$("notice").textContent=""};function download(s){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([s.content],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=(s.name.replace(/[^\w -]/g,"")||"pony-skin")+".pony";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function render(){$("count").textContent=skins.length+" saved looks";$("empty").style.display=skins.length?"none":"block";$("list").replaceChildren();skins.forEach((s,i)=>{const row=document.createElement("div");row.className="card";const name=document.createElement("strong");name.textContent=s.name;const info=document.createElement("small");info.textContent=(s.format||"Text")+" · "+s.content.length+" chars";const exp=document.createElement("button");exp.setAttribute("aria-label","Export "+s.name);exp.textContent="↓";exp.onclick=()=>download(s);const del=document.createElement("button");del.className="remove";del.setAttribute("aria-label","Delete "+s.name);del.textContent="×";del.onclick=async()=>{skins.splice(i,1);await store()};row.append(name,info,exp,del);$("list").append(row)})}load().catch(()=>$("notice").textContent="Storage unavailable. Reload the extension.");
+const api=typeof browser!=="undefined"?browser:chrome;
+const $=id=>document.getElementById(id);
+let skins=[];
+let selectedFile=null;
+let selectedBase64="";
+function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
+function base64ToBytes(value){const binary=atob(value);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes}
+function extensionOf(name){const match=String(name).match(/\.([^.]+)$/);return match?match[1].toLowerCase():"file"}
+function tab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+$("new").onclick=$("start").onclick=()=>tab("import");
+$("file").addEventListener("change",async event=>{
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  const ext=extensionOf(file.name);
+  if(!["ptc","pony","txt"].includes(ext)){
+    $("notice").textContent="Please choose a .ptc, .pony or .txt file.";
+    event.target.value="";
+    return;
+  }
+  try{
+    selectedBase64=bytesToBase64(await file.arrayBuffer());
+    selectedFile={name:file.name,size:file.size,type:file.type||"application/octet-stream",extension:ext};
+    $("selected-name").textContent=file.name;
+    $("selected-size").textContent=(file.size<1024?file.size+" bytes":(file.size/1024).toFixed(1)+" KB")+" · original file";
+    $("selected-file").hidden=false;
+    $("name").disabled=false;
+    $("name").value=file.name.replace(/\.[^.]+$/,"");
+    $("save").disabled=false;
+    $("notice").textContent="File ready. Its original contents will be preserved.";
+  }catch(error){$("notice").textContent="This file could not be read."}
+  event.target.value="";
+});
+function clearSelected(){
+  selectedFile=null;selectedBase64="";
+  $("selected-file").hidden=true;$("name").value="";$("name").disabled=true;$("save").disabled=true;$("file").value="";
+  $("notice").textContent="";
+}
+$("remove-file").onclick=clearSelected;
+$("cancel").onclick=()=>{clearSelected();tab("library")};
+$("save").onclick=async()=>{
+  if(!selectedFile||!selectedBase64)return;
+  const entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:$("name").value.trim()||selectedFile.name.replace(/\.[^.]+$/,""),originalName:selectedFile.name,extension:selectedFile.extension,size:selectedFile.size,type:selectedFile.type,dataBase64:selectedBase64,savedAt:new Date().toISOString()};
+  skins.unshift(entry);
+  try{await api.storage.local.set({skins});render();clearSelected();tab("library")}
+  catch(error){skins.shift();$("notice").textContent="Could not save. Browser storage may be full."}
+};
+function exportFile(s){
+  const blob=new Blob([base64ToBytes(s.dataBase64)],{type:s.type||"application/octet-stream"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=s.originalName||((s.name||"pony-skin")+"."+(s.extension||"ptc"));a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function removeFile(id){skins=skins.filter(s=>s.id!==id);await api.storage.local.set({skins});render()}
+function render(){
+  $("count").textContent=skins.length?skins.length+" saved file"+(skins.length===1?"":"s"):"No files saved yet";
+  $("tab-count").textContent=String(skins.length);
+  $("empty").style.display=skins.length?"none":"flex";
+  const list=$("list");list.replaceChildren();
+  skins.forEach(s=>{
+    const row=document.createElement("article");row.className="file-card";
+    const badge=document.createElement("span");badge.className="file-badge";badge.textContent=(s.extension||"FILE").slice(0,3).toUpperCase();
+    const info=document.createElement("span");info.className="file-info";
+    const name=document.createElement("strong");name.textContent=s.name||s.originalName||"Pony skin";
+    const meta=document.createElement("small");meta.textContent=(s.originalName||"Imported file")+" · "+(s.size<1024?s.size+" B":(s.size/1024).toFixed(1)+" KB");
+    info.append(name,meta);
+    const down=document.createElement("button");down.textContent="↓";down.title="Export original file";down.setAttribute("aria-label","Export "+name.textContent);down.onclick=()=>exportFile(s);
+    const del=document.createElement("button");del.className="delete";del.textContent="×";del.title="Remove from library";del.setAttribute("aria-label","Remove "+name.textContent);del.onclick=()=>removeFile(s.id);
+    row.append(badge,info,down,del);list.append(row);
+  });
+}
+async function load(){
+  const stored=await api.storage.local.get("skins");
+  skins=Array.isArray(stored.skins)?stored.skins.filter(s=>s&&s.dataBase64):[];
+  render();
+}
+load().catch(()=>{$("notice").textContent="Browser storage is unavailable. Reload the extension."});
