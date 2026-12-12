@@ -45,3 +45,7 @@ Files are stored in extension-local browser storage. Removing extension data may
 - 0.0.5 Alpha: experimental game-screen detection and browser-specific manifest setup.
 - 0.0.6 Alpha: mobile launcher, Firefox Android manifest variant, popup shortcuts and Skin Market integration.
 - 0.1.0: planned stable core milestone.
+
+
+### Pony Town file extension
+Text-based Pony Town exports can be imported as-is. When exporting a file originally named `.txt`, Studio uses the `.pony` filename extension while preserving the original file bytes. This changes the filename only; it does not convert or rewrite the file format.
