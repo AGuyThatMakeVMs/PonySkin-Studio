@@ -3,7 +3,7 @@
 A local-first toolkit for organizing, preserving and exporting Pony Town character files.
 
 **Studio website:** https://pony-skin-studio.pages.dev  
-**Community market:** https://ponyskin-market.hatchable.site  
+**Community market:** https://pony-skin-market.pages.dev  
 **Repository:** https://github.com/AGuyThatMakeVMs/PonySkin-Studio
 
 ## Current version: 0.0.6 Alpha
@@ -17,6 +17,8 @@ A local-first toolkit for organizing, preserving and exporting Pony Town charact
 - No character renderer or skin preview.
 
 ### Browser installation notes
+
+Kiwi is archived and no longer maintained, so it is not a recommended long-term browser. The extension's floating P button is a fallback UI on Pony Town pages, not a native browser toolbar popup.
 - **Chrome desktop / Edge desktop:** use the Chromium manifest and load the `extension/` folder as an unpacked extension.
 - **Kiwi:** support depends on the installed Kiwi version and its extension implementation. The in-page P launcher is intended to make the Studio easier to open while Pony Town is active, even when the browser's extension popup is not exposed normally.
 - **Firefox Android:** the Firefox package uses a separate Manifest V2 configuration. Firefox Android places the extension action under its Add-ons menu and displays popup content as an overlay; the in-page P launcher provides a one-tap shortcut while on Pony Town. Normal installation may require a Firefox-supported signed add-on listing.
