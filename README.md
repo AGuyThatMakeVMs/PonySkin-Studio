@@ -16,7 +16,7 @@ Use these permanent public release links:
 
 These links point to release assets, not temporary GitHub Actions artifacts. Both browser packages are published automatically when changes are pushed to main.
 
-## Current version: 0.0.8
+## Current version: 0.0.9
 
 ### What's included
 - A local file library with file-based import and original-byte export.
@@ -36,7 +36,7 @@ These links point to release assets, not temporary GitHub Actions artifacts. Bot
 - The website works independently of extension support on modern mobile and desktop browsers.
 
 ### Experimental detection
-The content script observes visible page labels and the presence of a game canvas to estimate whether Pony Town is showing character selection, the character editor or the game screen. These heuristics may be wrong when the interface changes. The detector does not inspect private game APIs or collect hidden player data. The floating panel's Import button adds a file to the local Studio library; Export downloads a selected saved file. It does not inject skins into the game or extract private game state.
+The content script observes visible page labels and the presence of a game canvas to estimate whether Pony Town is showing character selection, the character editor or the game screen. These heuristics may be wrong when the interface changes. The detector does not inspect private game APIs or collect hidden player data. The floating panel's Import button adds a file to the local Studio library; The main Export skin button immediately downloads the newest saved file; each library row also has its own Export button. It does not inject skins into the game or extract private game state.
 
 ### File format and privacy
 The library preserves selected file bytes. Text-based exports imported as .txt are exported with a .pony filename while keeping the original bytes unchanged. This changes the filename only; it does not convert or rewrite the file format.
@@ -51,4 +51,9 @@ Files are stored in extension-local browser storage. Export backups you want to 
 - 0.0.5 Alpha: experimental game-screen detection.
 - 0.0.6 Alpha: mobile launcher, Firefox manifest variant and popup shortcuts.
 - 0.0.7: permanent public downloads for Chromium and Firefox.
-- 0.0.8: floating quick panel, experimental editor detection and in-panel local import/export.
+- 0.0.9: floating quick panel, experimental editor detection and in-panel local import/export.
+
+### 0.0.9 panel fix
+- The main Export skin button now directly downloads the newest saved library item. If the library is empty, it opens the import picker.
+- The close control is explicitly labeled Close panel and only hides the floating panel; it does not navigate away from Pony Town.
+- Import gives an in-panel prompt and returns to the same panel after file selection.
