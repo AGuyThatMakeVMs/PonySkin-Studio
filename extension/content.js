@@ -14,7 +14,7 @@
     @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
     .head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:850}
     .brand{display:flex;align-items:center;gap:8px}.mark{display:grid;place-items:center;width:28px;height:28px;border:1px solid #477451;border-radius:9px;background:#1b3524;color:#a7edbd}
-    .close{width:32px;height:32px;border:1px solid #354b3a;border-radius:9px;background:#17251b;color:#d7e8dc;font-size:20px;cursor:pointer}
+    .close{min-width:92px;height:32px;padding:0 9px;border:1px solid #354b3a;border-radius:9px;background:#17251b;color:#d7e8dc;font-size:10px;font-weight:800;cursor:pointer}
     .statebox{margin-top:13px;padding:11px;border:1px solid #304b37;border-radius:12px;background:#142219}
     .eyebrow{color:#9be4b3;font-size:9px;font-weight:850;letter-spacing:1.2px}
     .state{display:block;margin-top:6px;font-size:13px;font-weight:800}
@@ -117,7 +117,7 @@
     const style=document.createElement("style"); style.textContent=styles; root.appendChild(style);
     const panel=document.createElement("section"); panel.className="panel"; panel.setAttribute("role","dialog"); panel.setAttribute("aria-label","PonySkin Studio quick panel");
     panel.innerHTML=`
-      <div class="head"><div class="brand"><span class="mark">✳</span><span>PonySkin Studio</span></div><button class="close" type="button" aria-label="Close panel">×</button></div>
+      <div class="head"><div class="brand"><span class="mark">✳</span><span>PonySkin Studio</span></div><button class="close" type="button" aria-label="Close panel">Close panel ×</button></div>
       <div class="statebox"><span class="eyebrow">PONY TOWN STATUS</span><strong class="state">Detecting screen…</strong><p class="detail">Checking visible game interface.</p></div>
       <div class="actions"><button class="action export-action" type="button">Export skin ↓</button><button class="action secondary import-action" type="button">Import skin ↑</button></div>
       <div class="subhead">YOUR LOCAL LIBRARY</div><div class="items"></div>
@@ -130,8 +130,8 @@
     const close=()=>{panel.classList.remove("open");fab.setAttribute("aria-expanded","false");};
     fab.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const open=!panel.classList.contains("open");panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",String(open));if(open){renderLibrary();update();}});
     panel.querySelector(".close").addEventListener("click",close);
-    panel.querySelector(".export-action").addEventListener("click",()=>{renderLibrary();setNotice("Choose Export beside a saved skin below.");listNode.scrollIntoView({block:"nearest"});});
-    panel.querySelector(".import-action").addEventListener("click",()=>importInput.click());
+    panel.querySelector(".export-action").addEventListener("click",async()=>{const items=await getLibrary();if(!items.length){setNotice("Your library is empty. Import a skin first.");importInput.click();return;}downloadSkin(items[0]);});
+    panel.querySelector(".import-action").addEventListener("click",()=>{setNotice("Choose a .pony, .ptc or .txt file to import.");importInput.click();});
     importInput.addEventListener("change",async()=>{await importFile(importInput.files&&importInput.files[0]);importInput.value="";});
     document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
     document.documentElement.appendChild(host); renderLibrary();
