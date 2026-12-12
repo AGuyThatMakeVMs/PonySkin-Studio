@@ -45,7 +45,9 @@
         <div class="head"><span>PonySkin Studio</span><button class="close" aria-label="Fechar">×</button></div>
         <span class="label">DETECÇÃO EXPERIMENTAL</span><div class="state">Detectando...</div><p class="detail">Lendo apenas sinais visíveis da interface.</p>
         <button class="action open-studio">Abrir biblioteca</button>
-        <a class="action secondary" href="https://pony-skin-market.pages.dev" target="_blank" rel="noopener">Open Skin Market ↗</a>\n        <a class="action secondary" href="https://pony-skin-studio.pages.dev" target="_blank" rel="noopener">Studio website ↗</a>\n        <a class="action secondary" href="https://github.com/AGuyThatMakeVMs/PonySkin-Studio" target="_blank" rel="noopener">GitHub project ↗</a>
+        <a class="action secondary" href="https://pony-skin-market.pages.dev" target="_blank" rel="noopener">Open Skin Market ↗</a>
+        <a class="action secondary" href="https://pony-skin-studio.pages.dev" target="_blank" rel="noopener">Studio website ↗</a>
+        <a class="action secondary" href="https://github.com/AGuyThatMakeVMs/PonySkin-Studio" target="_blank" rel="noopener">GitHub project ↗</a>
         <p class="foot">A detecção é estimada e pode errar. A biblioteca continua salva no navegador.</p>
       </div>
       <button class="fab" aria-label="Abrir PonySkin Studio">P</button>`;
