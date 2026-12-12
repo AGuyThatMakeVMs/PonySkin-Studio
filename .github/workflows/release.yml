@@ -13,10 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate extension manifests and scripts
+      - name: Read version and validate extension
+        id: version
         run: |
-          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.firefox.json','utf8'))"
+          VERSION=$(node -p "require('./extension/manifest.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          node -e "const a=require('./extension/manifest.json'); const b=require('./extension/manifest.firefox.json'); if(a.version!==b.version) throw new Error('Browser versions do not match')"
           node --check extension/popup.js
           node --check extension/content.js
           node --check extension/background.js
@@ -32,11 +34,11 @@ jobs:
           cp extension/popup.html extension/popup.css extension/popup.js extension/content.js extension/background.js dist/firefox/
           cp extension/manifest.firefox.json dist/firefox/manifest.json
           cd dist && zip -r ../PonySkin-Studio-Firefox.zip firefox
-      - name: Publish public release assets
+      - name: Publish versioned public release assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.0.7
-          name: PonySkin Studio 0.0.7
+          tag_name: v\${{ steps.version.outputs.version }}
+          name: PonySkin Studio \${{ steps.version.outputs.version }}
           target_commitish: main
           generate_release_notes: true
           overwrite_files: true
