@@ -91,7 +91,7 @@ function exportFile(s){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;const original=s.originalName||((s.name||"pony-skin")+"."+(s.extension||"ptc"));
   // Pony Town text exports are plain-text payloads, but the portable skin file uses .pony.
-  a.download=/\\.txt$/i.test(original)?original.replace(/\\.txt$/i,".pony"):original;a.click();
+  a.download=/\.txt$/i.test(original)?original.replace(/\.txt$/i,".pony"):original;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 async function removeFile(id){skins=skins.filter(s=>s.id!==id);await api.storage.local.set({skins});render()}
