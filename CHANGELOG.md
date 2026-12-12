@@ -1,6 +1,8 @@
 # Changelog
 
 ## [0.0.6] - 2026-12-12 (Alpha)
+### Pony file export
+- Text-based imports ending in `.txt` now export with the `.pony` filename extension, without changing their contents.
 ### Download fix
 - Added a clearly visible Download Extension ZIP button to the Studio homepage, linked to the successful browser-package build artifact.
 ### Added
