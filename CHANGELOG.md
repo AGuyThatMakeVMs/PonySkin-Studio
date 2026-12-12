@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.0.6] - 2026-12-12 (Alpha)
+### Added
+- Added a floating PonySkin Studio launcher inside Pony Town pages for mobile browsers.
+- Added an extension background handler that opens the full local library in a tab from the in-page launcher.
+- Added a Firefox Android-specific Manifest V2 package configuration.
+
+### Fixed
+- Fixed active-tab hostname detection in the popup.
+- Made the popup fit smaller mobile overlay dimensions.
+- Added a 2 MB import limit to avoid overwhelming mobile browser storage.
+
+### Changed
+- Updated extension packaging to include the background handler and validate its JavaScript.
+- Updated installation notes for Firefox Android and Kiwi's mobile popup limitations.
+
+### Notes
+- Screen detection remains experimental and uses visible interface hints only.
+- Browser compatibility must still be tested on real devices and browser versions.
+- The library preserves selected file bytes; it does not decode or guarantee game compatibility for unknown file formats.
+
 ## [0.0.5] - 2026-12-06 (Alpha)
 ### Added
 - Added an experimental content script that estimates whether Pony Town is showing character selection, the character editor or the game screen.
