@@ -4,7 +4,7 @@
   const STORAGE_KEY = "ponySkinContext", LIBRARY_KEY = "skins", MAX_FILE_SIZE = 2 * 1024 * 1024;
   let lastSignature = "", timer = 0, host, root, stateNode, detailNode, listNode, noticeNode, importInput;
 
-  const styles = \`
+  const styles = `
     :host{all:initial;position:fixed!important;z-index:2147483647!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;display:block!important;pointer-events:auto!important}
     *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     .fab{display:grid;place-items:center;width:54px;height:54px;border:2px solid #c4f4d3;border-radius:18px;background:linear-gradient(145deg,#a8f0c0,#55b981);color:#092016;font-size:22px;font-weight:950;box-shadow:0 9px 32px #000b,0 0 0 4px #75d99a22;cursor:pointer;touch-action:manipulation;pointer-events:auto}
@@ -33,7 +33,7 @@
     .foot{margin:10px 0 0;color:#718679;font-size:9px;line-height:1.5}
     .fileinput{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     @media(prefers-reduced-motion:reduce){.panel.open{animation:none}}
-  \`;
+  `;
 
   function visibleText() { return (document.body?.innerText || "").slice(0, 16000).toLowerCase(); }
   function classify() {
@@ -116,7 +116,7 @@
     host=document.createElement("div"); host.id="ponyskin-mobile-launcher"; root=host.attachShadow({mode:"closed"});
     const style=document.createElement("style"); style.textContent=styles; root.appendChild(style);
     const panel=document.createElement("section"); panel.className="panel"; panel.setAttribute("role","dialog"); panel.setAttribute("aria-label","PonySkin Studio quick panel");
-    panel.innerHTML=\`
+    panel.innerHTML=`
       <div class="head"><div class="brand"><span class="mark">✳</span><span>PonySkin Studio</span></div><button class="close" type="button" aria-label="Close panel">×</button></div>
       <div class="statebox"><span class="eyebrow">PONY TOWN STATUS</span><strong class="state">Detecting screen…</strong><p class="detail">Checking visible game interface.</p></div>
       <div class="actions"><button class="action export-action" type="button">Export skin ↓</button><button class="action secondary import-action" type="button">Import skin ↑</button></div>
@@ -124,7 +124,7 @@
       <p class="notice" role="status" aria-live="polite"></p>
       <p class="foot">Import adds a file to this browser's local library. Export downloads a saved file. This panel does not inject a skin into Pony Town or read private game data.</p>
       <input class="fileinput" type="file" accept=".pony,.ptc,.txt,text/plain,application/octet-stream">
-    \`;
+    `;
     const fab=document.createElement("button"); fab.className="fab"; fab.type="button"; fab.textContent="P"; fab.setAttribute("aria-label","Open PonySkin Studio"); fab.setAttribute("aria-expanded","false");
     root.append(panel,fab); stateNode=panel.querySelector(".state"); detailNode=panel.querySelector(".detail"); listNode=panel.querySelector(".items"); noticeNode=panel.querySelector(".notice"); importInput=panel.querySelector(".fileinput");
     const close=()=>{panel.classList.remove("open");fab.setAttribute("aria-expanded","false");};
