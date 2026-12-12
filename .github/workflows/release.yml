@@ -1,22 +1,45 @@
 name: Build extension release
+
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package browser extension
+      - name: Validate extension manifests and scripts
         run: |
-          cd extension
-          zip -r ../PonySkin-Studio-extension.zip .
-      - name: Publish GitHub Release
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.firefox.json','utf8'))"
+          node --check extension/popup.js
+          node --check extension/content.js
+          node --check extension/background.js
+      - name: Package Chromium extension
+        run: |
+          mkdir -p dist/chromium
+          cp extension/popup.html extension/popup.css extension/popup.js extension/content.js extension/background.js dist/chromium/
+          cp extension/manifest.json dist/chromium/manifest.json
+          cd dist && zip -r ../PonySkin-Studio-Chromium.zip chromium
+      - name: Package Firefox extension
+        run: |
+          mkdir -p dist/firefox
+          cp extension/popup.html extension/popup.css extension/popup.js extension/content.js extension/background.js dist/firefox/
+          cp extension/manifest.firefox.json dist/firefox/manifest.json
+          cd dist && zip -r ../PonySkin-Studio-Firefox.zip firefox
+      - name: Publish public release assets
         uses: softprops/action-gh-release@v2
         with:
-          name: PonySkin Studio ${{ github.ref_name }}
+          tag_name: v0.0.7
+          name: PonySkin Studio 0.0.7
+          target_commitish: main
           generate_release_notes: true
-          files: PonySkin-Studio-extension.zip
+          overwrite_files: true
+          files: |
+            PonySkin-Studio-Chromium.zip
+            PonySkin-Studio-Firefox.zip
