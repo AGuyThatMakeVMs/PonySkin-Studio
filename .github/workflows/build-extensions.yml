@@ -20,7 +20,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check extension/popup.js
-          node --check extension/content.js
+          node --check extension/content.js\n          node --check extension/background.js
       - name: Build Chromium package
         run: |
           mkdir -p dist/chromium
@@ -30,7 +30,7 @@ jobs:
       - name: Build Firefox package
         run: |
           mkdir -p dist/firefox
-          cp extension/popup.html extension/popup.css extension/popup.js extension/content.js dist/firefox/
+          cp extension/popup.html extension/popup.css extension/popup.js extension/content.js extension/background.js dist/firefox/
           cp extension/manifest.firefox.json dist/firefox/manifest.json
           cd dist && zip -r ../PonySkin-Studio-Firefox.zip firefox
       - uses: actions/upload-artifact@v4
