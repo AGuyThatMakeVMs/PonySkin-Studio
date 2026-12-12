@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.9] - 2026-12-12
+### Fixed
+- Made the main Export skin button download the newest saved skin directly instead of only scrolling to the library.
+- If the library is empty, Export guides the user to import a file.
+- Renamed the close control to Close panel; it only closes the floating panel and never navigates away from Pony Town.
+- Added an in-panel import prompt and kept import/export workflows inside the floating panel.
+
 ## [0.0.8] - 2026-12-12
 ### Added
 - Rebuilt the floating P launcher as a touch-friendly, accessible quick panel with visible open/close states.
