@@ -19,7 +19,7 @@ async function showGameContext(){
   try{
     const tabs=await api.tabs.query({active:true,currentWindow:true});
     const active=tabs&&tabs[0];
-    if(!active||!active.url||!/(^|\\.)pony\\.town\\//i.test(active.url)){
+    if(!active||!active.url||!/(^|\.)pony\.town\//i.test(active.url)){
       title.textContent="Pony Town is not active";
       detail.textContent="Open Pony Town in this tab, then reopen the extension.";
       dot.classList.add("muted");
@@ -48,7 +48,7 @@ $("new").onclick=$("start").onclick=()=>tab("import");
 $("file").addEventListener("change",async event=>{
   const file=event.target.files&&event.target.files[0];
   if(!file)return;
-  const ext=extensionOf(file.name);
+  if(file.size>2*1024*1024){\n    $("notice").textContent="This file is larger than the 2 MB limit.";\n    event.target.value="";\n    return;\n  }\n  const ext=extensionOf(file.name);
   if(!["ptc","pony","txt"].includes(ext)){
     $("notice").textContent="Please choose a .ptc, .pony or .txt file.";
     event.target.value="";
