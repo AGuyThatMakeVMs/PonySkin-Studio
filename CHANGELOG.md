@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7] - 2026-12-12
+### Fixed
+- Replaced expiring or login-gated Actions artifact links with public GitHub Release download URLs.
+- Added separate Chromium and Firefox download buttons to the homepage.
+- Automated publication of both browser ZIP packages as release assets on main-branch updates.
+
+
 ## [0.0.6] - 2026-12-12 (Alpha)
 ### Pony file export
 - Text-based imports ending in `.txt` now export with the `.pony` filename extension, without changing their contents.
