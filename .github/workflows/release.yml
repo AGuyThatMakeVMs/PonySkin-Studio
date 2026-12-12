@@ -37,8 +37,8 @@ jobs:
       - name: Publish versioned public release assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v\${{ steps.version.outputs.version }}
-          name: PonySkin Studio \${{ steps.version.outputs.version }}
+          tag_name: v${{ steps.version.outputs.version }}
+          name: PonySkin Studio ${{ steps.version.outputs.version }}
           target_commitish: main
           generate_release_notes: true
           overwrite_files: true
