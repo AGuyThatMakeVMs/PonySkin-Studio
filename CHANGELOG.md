@@ -3,6 +3,7 @@
 ## [0.0.6] - 2026-12-12 (Alpha)
 ### Added
 - Added a floating PonySkin Studio launcher inside Pony Town pages for mobile browsers.
+- Built PonySkin Market separately on Cloudflare Pages with D1 metadata, KV file storage, required skin details, image uploads, tags, likes, downloads, reports and Cloudflare Turnstile verification.
 - Added an extension background handler that opens the full local library in a tab from the in-page launcher.
 - Added a Firefox Android-specific Manifest V2 package configuration.
 
@@ -14,6 +15,7 @@
 ### Changed
 - Updated extension packaging to include the background handler and validate its JavaScript.
 - Updated installation notes for Firefox Android and Kiwi's mobile popup limitations.
+- Fixed CI JavaScript-check line breaks and included the background worker in both extension packages.
 
 ### Notes
 - Screen detection remains experimental and uses visible interface hints only.
