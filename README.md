@@ -5,6 +5,9 @@ A local-first toolkit for organizing, preserving and exporting Pony Town charact
 **Studio website:** https://pony-skin-studio.pages.dev  
 **Community market:** https://pony-skin-market.pages.dev  
 **Repository:** https://github.com/AGuyThatMakeVMs/PonySkin-Studio
+**Extension package (latest 0.0.6 build):** https://github.com/AGuyThatMakeVMs/PonySkin-Studio/actions/runs/48998980447/artifacts/16627246931
+
+The package link opens the GitHub Actions artifact page. Download the ZIP from the artifact panel; GitHub may require you to be signed in.
 
 ## Current version: 0.0.6 Alpha
 
