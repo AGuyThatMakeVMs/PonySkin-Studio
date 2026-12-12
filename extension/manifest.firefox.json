@@ -1,23 +1,43 @@
 {
-  "manifest_version": 3,
+  "manifest_version": 2,
   "name": "PonySkin Studio",
-  "version": "0.0.5",
-  "description": "Organize Pony Town character files and detect the current game screen.",
-  "permissions": ["storage", "tabs"],
-  "host_permissions": ["https://pony.town/*", "https://*.pony.town/*"],
-  "content_scripts": [{
-    "matches": ["https://pony.town/*", "https://*.pony.town/*"],
-    "js": ["content.js"],
-    "run_at": "document_idle"
-  }],
-  "action": {
+  "version": "0.0.6",
+  "description": "A local-first Pony Town skin file library with an in-page mobile launcher and experimental screen detection.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "https://pony.town/*",
+    "https://*.pony.town/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pony.town/*",
+        "https://*.pony.town/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
     "default_popup": "popup.html",
     "default_title": "PonySkin Studio"
   },
   "browser_specific_settings": {
     "gecko": {
       "id": "ponyskin-studio@aguythatmakevms.github.io",
-      "strict_min_version": "128.0"
+      "strict_min_version": "115.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "115.0"
     }
   }
 }
