@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.0.8] - 2026-12-12
+### Added
+- Rebuilt the floating P launcher as a touch-friendly, accessible quick panel with visible open/close states.
+- Added experimental screen-status detection for character selection, the character editor and the in-game canvas.
+- Added Import skin for .pony, .ptc and .txt files to the browser-local library.
+- Added Export skin actions for saved files, preserving original bytes and changing imported .txt filenames to .pony on download.
+- Added a local-library list inside the floating panel.
+### Changed
+- Updated the Studio homepage and extension version labels to 0.0.8.
+- Updated both browser manifests to version 0.0.8.
+### Notes
+- Import and export operate on the local Studio library. They do not inject a skin into the Pony Town editor or extract private game state.
+- Browser-managed extension updates require publication through an official browser add-on store; a website cannot silently update a manually installed extension.
+
+
 ## [0.0.7] - 2026-12-12
 ### Fixed
 - Replaced expiring or login-gated Actions artifact links with public GitHub Release download URLs.
