@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PonySkin Studio",
-  "version": "0.0.6",
+  "version": "0.0.8",
   "description": "A local-first Pony Town skin file library with an in-page mobile launcher and experimental screen detection.",
   "permissions": [
     "storage",
