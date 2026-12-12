@@ -1,6 +1,8 @@
 # Changelog
 
 ## [0.0.6] - 2026-12-12 (Alpha)
+### Download fix
+- Added a clearly visible Download Extension ZIP button to the Studio homepage, linked to the successful browser-package build artifact.
 ### Added
 - Added a floating PonySkin Studio launcher inside Pony Town pages for mobile browsers.
 - Added quick links in the extension popup for PonySkin Market, the Studio website and GitHub.
