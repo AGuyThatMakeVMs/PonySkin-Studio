@@ -47,11 +47,12 @@
     const editorWords = /save changes|character editor|edit character|body color|mane style|tail style|character settings|character customization|customize character/.test(text);
     const selectionWords = /change character|select character|your characters|saved characters|character slots|choose a character/.test(text);
     const editorControls = [...document.querySelectorAll('button,[role="button"],input')].some(el => visible(el) && /save|mane|tail|accessor|body color/i.test((el.innerText || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("placeholder") || "")));
+    const hasCharacterPreview = !!document.querySelector(".character-preview-box > character-preview, character .character-preview-box, character-preview-box");
     const hasCanvas = [...document.querySelectorAll("canvas")].some(el => {
       const r = el.getBoundingClientRect();
       return r.width > 160 && r.height > 120 && visible(el);
     });
-    if (editorWords || (editorControls && dialogs.length)) return { state:"editor", label:"Character editor detected", detail:"The editor appears to be open. Detection is an estimate." };
+    if (editorWords || hasCharacterPreview || (editorControls && dialogs.length)) return { state:"editor", label:"Character editor detected", detail:"The editor appears to be open. Detection is an estimate." };
     if (selectionWords) return { state:"selection", label:"Character selection detected", detail:"The character selection screen appears to be open." };
     if (hasCanvas) return { state:"game", label:"Inside Pony Town", detail:"The game canvas is visible. The editor is not currently identified." };
     return { state:"unknown", label:"Pony Town is open", detail:"The current screen could not be identified yet." };
