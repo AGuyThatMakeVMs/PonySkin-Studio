@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.0] - 2026-12-12
+### Fixed
+- Corrected the main Export skin button: it now targets the character currently open in Pony Town's editor instead of downloading the newest item from the local library.
+- Added detection for Pony Town's visible character preview and the editor's native Export character menu action.
+- The game handles creation of its native .ptc download; the extension no longer presents a renamed text file as a real game export.
+### Notes
+- Export requires the character editor to be open. Menu labels/selectors can change with Pony Town updates, so real-device verification is still needed.
+- The local library remains separate: its row-level Export button downloads the original bytes of an imported file.
+- No custom-server login, private endpoint, or other-player data is accessed.
+
+# Changelog
+
 ## [0.0.9] - 2026-12-12
 ### Fixed
 - Made the main Export skin button download the newest saved skin directly instead of only scrolling to the library.
