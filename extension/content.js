@@ -92,7 +92,7 @@
   }
   function labelOf(el) {
     return String(el.innerText || el.textContent || el.getAttribute("aria-label") || el.getAttribute("title") || "")
-      .replace(/\\s+/g," ").trim().toLowerCase();
+      .replace(/\s+/g," ").trim().toLowerCase();
   }
   const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
   async function exportCurrentCharacter() {
