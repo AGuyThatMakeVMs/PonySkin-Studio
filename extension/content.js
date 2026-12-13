@@ -82,7 +82,49 @@
     const url=URL.createObjectURL(blob), a=document.createElement("a");
     a.href=url; a.download=filename; a.style.display="none"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1800);
-    setNotice("Export started: "+filename);
+    setNotice("Downloaded: "+filename);
+  }
+  function isVisible(el) {
+    if (!el || !el.isConnected) return false;
+    const r=el.getBoundingClientRect(), s=getComputedStyle(el);
+    return r.width>0 && r.height>0 && s.display!=="none" && s.visibility!=="hidden" && s.opacity!=="0";
+  }
+  function labelOf(el) {
+    return String(el.innerText || el.textContent || el.getAttribute("aria-label") || el.getAttribute("title") || "")
+      .replace(/\\s+/g," ").trim().toLowerCase();
+  }
+  const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+  async function exportCurrentCharacter() {
+    const screen=classify();
+    if (screen.state!=="editor") {
+      setNotice("Open the character editor first, select the pony you want, then tap Export skin.");
+      return;
+    }
+    const nodes=[...document.querySelectorAll("button,[role=button],a,[role=menuitem],.dropdown-item")].filter(isVisible);
+    let item=nodes.find(el=>/^(export character|export pony|export)$/.test(labelOf(el)));
+    if (item) {
+      item.click();
+      setNotice("Pony Town's character export was selected. Check your browser downloads for the .ptc file.");
+      return;
+    }
+    const trigger=nodes.find(el=>{
+      const t=labelOf(el);
+      return t==="</>" || t==="< />" || t.includes("character actions") || t.includes("character options") || t.includes("more character actions");
+    });
+    if (!trigger) {
+      setNotice("I couldn't find Pony Town's character menu. Open the editor's </> menu and try again.");
+      return;
+    }
+    trigger.click();
+    await wait(220);
+    const refreshed=[...document.querySelectorAll("button,[role=button],a,[role=menuitem],.dropdown-item")].filter(isVisible);
+    item=refreshed.find(el=>/^(export character|export pony|export)$/.test(labelOf(el)));
+    if (!item) {
+      setNotice("The character menu opened, but its Export character option wasn't found. Check the menu and try again.");
+      return;
+    }
+    item.click();
+    setNotice("Pony Town's character export was selected. Check your browser downloads for the .ptc file.");
   }
   async function renderLibrary() {
     if(!listNode) return;
@@ -90,7 +132,7 @@
     let items=[]; try { items=await getLibrary(); } catch(_) {}
     if(!items.length) {
       const empty=document.createElement("div"); empty.className="empty";
-      empty.textContent="Your local library is empty. Tap Import skin to add a .pony, .ptc or .txt file.";
+      empty.textContent="Your local library is empty. Tap Import skin to save a .ptc, .pony or .txt file here.";
       listNode.appendChild(empty); return;
     }
     items.slice(0,30).forEach(skin=>{
@@ -119,10 +161,10 @@
     panel.innerHTML=`
       <div class="head"><div class="brand"><span class="mark">✳</span><span>PonySkin Studio</span></div><button class="close" type="button" aria-label="Close panel">Close panel ×</button></div>
       <div class="statebox"><span class="eyebrow">PONY TOWN STATUS</span><strong class="state">Detecting screen…</strong><p class="detail">Checking visible game interface.</p></div>
-      <div class="actions"><button class="action export-action" type="button">Export skin ↓</button><button class="action secondary import-action" type="button">Import skin ↑</button></div>
+      <div class="actions"><button class="action export-action" type="button">Export current skin ↓</button><button class="action secondary import-action" type="button">Import skin ↑</button></div>
       <div class="subhead">YOUR LOCAL LIBRARY</div><div class="items"></div>
       <p class="notice" role="status" aria-live="polite"></p>
-      <p class="foot">Import adds a file to this browser's local library. Export downloads a saved file. This panel does not inject a skin into Pony Town or read private game data.</p>
+      <p class="foot">Export uses Pony Town's own character export menu for the pony currently open in the editor. The game creates its native .ptc file. Import stores a file in this browser's local library; it does not apply it to the game.</p>
       <input class="fileinput" type="file" accept=".pony,.ptc,.txt,text/plain,application/octet-stream">
     `;
     const fab=document.createElement("button"); fab.className="fab"; fab.type="button"; fab.textContent="P"; fab.setAttribute("aria-label","Open PonySkin Studio"); fab.setAttribute("aria-expanded","false");
@@ -130,7 +172,7 @@
     const close=()=>{panel.classList.remove("open");fab.setAttribute("aria-expanded","false");};
     fab.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const open=!panel.classList.contains("open");panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",String(open));if(open){renderLibrary();update();}});
     panel.querySelector(".close").addEventListener("click",close);
-    panel.querySelector(".export-action").addEventListener("click",async()=>{const items=await getLibrary();if(!items.length){setNotice("Your library is empty. Import a skin first.");importInput.click();return;}downloadSkin(items[0]);});
+    panel.querySelector(".export-action").addEventListener("click",()=>{exportCurrentCharacter().catch(()=>setNotice("Export failed. Make sure the character editor is open and try again."));});
     panel.querySelector(".import-action").addEventListener("click",()=>{setNotice("Choose a .pony, .ptc or .txt file to import.");importInput.click();});
     importInput.addEventListener("change",async()=>{await importFile(importInput.files&&importInput.files[0]);importInput.value="";});
     document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
