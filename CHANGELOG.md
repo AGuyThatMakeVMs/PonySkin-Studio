@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1] - 2026-12-12
+### Fixed
+- Avoided the delayed second synthetic click during export. Mobile browsers such as Kiwi can drop the original user-gesture permission after an asynchronous wait, preventing the native file download.
+- If the extension can open the character menu, it now asks the user to tap Pony Town's own Export character option directly, keeping the download tied to a real tap.
+- Added a manual fallback instruction for Kiwi when the menu trigger is not exposed to the content script: open the </> menu on the Body tab and tap Export character.
+
+### Notes
+- This release still relies on Pony Town's own native .ptc export. It does not construct or rename a fake character file.
+- The exact menu interaction still needs confirmation on the user's Kiwi build and current Pony Town UI.
+
+# Changelog
+
 ## [0.1.0] - 2026-12-12
 ### Fixed
 - Corrected the main Export skin button: it now targets the character currently open in Pony Town's editor instead of downloading the newest item from the local library.
