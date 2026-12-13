@@ -91,41 +91,46 @@
     return r.width>0 && r.height>0 && s.display!=="none" && s.visibility!=="hidden" && s.opacity!=="0";
   }
   function labelOf(el) {
-    return String(el.innerText || el.textContent || el.getAttribute("aria-label") || el.getAttribute("title") || "")
-      .replace(/\s+/g," ").trim().toLowerCase();
+    const parts=[el.innerText,el.textContent,el.getAttribute("aria-label"),el.getAttribute("title"),el.getAttribute("data-bs-original-title"),el.getAttribute("data-original-title")];
+    return parts.filter(Boolean).join(" ").replace(/\\s+/g," ").trim().toLowerCase();
   }
-  const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
-  async function exportCurrentCharacter() {
+  function exportNodes() {
+    return [...document.querySelectorAll("button,[role=button],a,[role=menuitem],.dropdown-item,.btn,[data-bs-toggle], [data-toggle]")].filter(isVisible);
+  }
+  function findExportItem(nodes) {
+    return nodes.find(el=>/^(export character|export pony|export)$/.test(labelOf(el)) || /export character/.test(labelOf(el)));
+  }
+  function findCharacterMenu(nodes) {
+    return nodes.find(el=>{
+      const t=labelOf(el);
+      const html=(el.innerHTML||"").toLowerCase();
+      return t.includes("</>") || t.includes("character actions") || t.includes("character options") ||
+        t.includes("more character actions") || html.includes("&lt;/&gt;") ||
+        (el.matches("[data-bs-toggle=dropdown],[data-toggle=dropdown]") && /character|body|option/.test((el.parentElement?.innerText||"").toLowerCase()));
+    });
+  }
+  function exportCurrentCharacter() {
     const screen=classify();
     if (screen.state!=="editor") {
       setNotice("Open the character editor first, select the pony you want, then tap Export skin.");
       return;
     }
-    const nodes=[...document.querySelectorAll("button,[role=button],a,[role=menuitem],.dropdown-item")].filter(isVisible);
-    let item=nodes.find(el=>/^(export character|export pony|export)$/.test(labelOf(el)));
+    const nodes=exportNodes();
+    const item=findExportItem(nodes);
     if (item) {
+      // Keep the game's download inside the original user gesture. Mobile browsers,
+      // especially older Kiwi builds, may block downloads after an awaited delay.
       item.click();
-      setNotice("Pony Town's character export was selected. Check your browser downloads for the .ptc file.");
+      setNotice("Export character selected. Check your browser downloads for the native .ptc file.");
       return;
     }
-    const trigger=nodes.find(el=>{
-      const t=labelOf(el);
-      return t==="</>" || t==="< />" || t.includes("character actions") || t.includes("character options") || t.includes("more character actions");
-    });
-    if (!trigger) {
-      setNotice("I couldn't find Pony Town's character menu. Open the editor's </> menu and try again.");
+    const trigger=findCharacterMenu(nodes);
+    if (trigger) {
+      trigger.click();
+      setNotice("Pony Town's character menu was opened. Now tap “Export character” in the game menu to start the .ptc download. This second tap is needed for Kiwi's download permission.");
       return;
     }
-    trigger.click();
-    await wait(220);
-    const refreshed=[...document.querySelectorAll("button,[role=button],a,[role=menuitem],.dropdown-item")].filter(isVisible);
-    item=refreshed.find(el=>/^(export character|export pony|export)$/.test(labelOf(el)));
-    if (!item) {
-      setNotice("The character menu opened, but its Export character option wasn't found. Check the menu and try again.");
-      return;
-    }
-    item.click();
-    setNotice("Pony Town's character export was selected. Check your browser downloads for the .ptc file.");
+    setNotice("Editor detected, but Kiwi did not expose the game menu button to the extension. In Pony Town, open the </> menu on the Body tab and tap “Export character”.");
   }
   async function renderLibrary() {
     if(!listNode) return;
