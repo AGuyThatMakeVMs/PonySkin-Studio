@@ -16,7 +16,7 @@ Use these permanent public release links:
 
 These links point to release assets, not temporary GitHub Actions artifacts. Both browser packages are published automatically when changes are pushed to main.
 
-## Current version: 0.1.0
+## Current version: 0.1.1
 
 ### What's included
 - A local file library with file-based import and original-byte export.
@@ -37,7 +37,7 @@ These links point to release assets, not temporary GitHub Actions artifacts. Bot
 - The website works independently of extension support on modern mobile and desktop browsers.
 
 ### Experimental detection
-The content script observes visible page labels and character-preview elements to estimate the current screen. For export, it uses the visible character editor and the game's own Export character menu action. It does not read account credentials, query private server endpoints, or export other players' characters. Pony Town's native export is expected to produce a .ptc file. The extension does not rename JSON or plain text and pretend it is a valid .ptc file. The local library's per-item Export button downloads the original bytes of an imported file.
+The content script observes visible page labels and character-preview elements to estimate the current screen. For export, it uses the visible character editor and the game's own Export character menu action. On mobile browsers such as Kiwi, if the menu trigger is detected the extension opens it and asks for a second direct tap on Export character. This preserves the browser's user-gesture permission for the game's download, which can be lost if an extension tries to click the download option after an asynchronous delay. If the menu trigger is not exposed to the content script, the panel gives a manual fallback path: open the </> menu on the Body tab and tap Export character. It does not read account credentials, query private server endpoints, or export other players' characters. Pony Town's native export is expected to produce a .ptc file. The extension does not rename JSON or plain text and pretend it is a valid .ptc file. The local library's per-item Export button downloads the original bytes of an imported file.
 
 ### File format and privacy
 The library preserves selected file bytes. Text-based exports imported as .txt are exported with a .pony filename while keeping the original bytes unchanged. This changes the filename only; it does not convert or rewrite the file format.
@@ -54,6 +54,7 @@ Files are stored in extension-local browser storage. Export backups you want to 
 - 0.0.7: permanent public downloads for Chromium and Firefox.
 - 0.0.9: floating quick panel, experimental editor detection and in-panel local import/export.
 - 0.1.0: Export skin now invokes Pony Town's native Export character action for the character open in the editor.
+- 0.1.1: Fixed mobile export flow for Kiwi by avoiding delayed synthetic clicks and keeping the final download under a real user tap; added a manual menu fallback when Kiwi hides the menu trigger.
 
 ### 0.0.9 panel fix
 - The main Export skin button now directly downloads the newest saved library item. If the library is empty, it opens the import picker.
