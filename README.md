@@ -16,12 +16,13 @@ Use these permanent public release links:
 
 These links point to release assets, not temporary GitHub Actions artifacts. Both browser packages are published automatically when changes are pushed to main.
 
-## Current version: 0.0.9
+## Current version: 0.1.0
 
 ### What's included
 - A local file library with file-based import and original-byte export.
 - Experimental Pony Town page detection for character selection, character editing and the game screen.
-- A touch-friendly floating P panel on Pony Town pages with experimental screen detection, local import/export controls and a library list.
+- A touch-friendly floating P panel on Pony Town pages. Export skin locates and activates Pony Town's own Export character menu option for the character currently open in the editor; the game creates its native .ptc download.
+- The local library's Import action stores a selected file in this browser. It does not apply a character to the game.
 - Quick links to the Skin Market, Studio website and GitHub.
 - Chromium Manifest V3 and Firefox-specific Manifest V2 packages.
 - Local browser storage. Imported files are not uploaded to a server.
@@ -36,7 +37,7 @@ These links point to release assets, not temporary GitHub Actions artifacts. Bot
 - The website works independently of extension support on modern mobile and desktop browsers.
 
 ### Experimental detection
-The content script observes visible page labels and the presence of a game canvas to estimate whether Pony Town is showing character selection, the character editor or the game screen. These heuristics may be wrong when the interface changes. The detector does not inspect private game APIs or collect hidden player data. The floating panel's Import button adds a file to the local Studio library; The main Export skin button immediately downloads the newest saved file; each library row also has its own Export button. It does not inject skins into the game or extract private game state.
+The content script observes visible page labels and character-preview elements to estimate the current screen. For export, it uses the visible character editor and the game's own Export character menu action. It does not read account credentials, query private server endpoints, or export other players' characters. Pony Town's native export is expected to produce a .ptc file. The extension does not rename JSON or plain text and pretend it is a valid .ptc file. The local library's per-item Export button downloads the original bytes of an imported file.
 
 ### File format and privacy
 The library preserves selected file bytes. Text-based exports imported as .txt are exported with a .pony filename while keeping the original bytes unchanged. This changes the filename only; it does not convert or rewrite the file format.
@@ -52,6 +53,7 @@ Files are stored in extension-local browser storage. Export backups you want to 
 - 0.0.6 Alpha: mobile launcher, Firefox manifest variant and popup shortcuts.
 - 0.0.7: permanent public downloads for Chromium and Firefox.
 - 0.0.9: floating quick panel, experimental editor detection and in-panel local import/export.
+- 0.1.0: Export skin now invokes Pony Town's native Export character action for the character open in the editor.
 
 ### 0.0.9 panel fix
 - The main Export skin button now directly downloads the newest saved library item. If the library is empty, it opens the import picker.
