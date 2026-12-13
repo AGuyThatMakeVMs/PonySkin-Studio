@@ -92,7 +92,7 @@
   }
   function labelOf(el) {
     const parts=[el.innerText,el.textContent,el.getAttribute("aria-label"),el.getAttribute("title"),el.getAttribute("data-bs-original-title"),el.getAttribute("data-original-title")];
-    return parts.filter(Boolean).join(" ").replace(/\\s+/g," ").trim().toLowerCase();
+    return parts.filter(Boolean).join(" ").replace(/\s+/g," ").trim().toLowerCase();
   }
   function exportNodes() {
     return [...document.querySelectorAll("button,[role=button],a,[role=menuitem],.dropdown-item,.btn,[data-bs-toggle], [data-toggle]")].filter(isVisible);
